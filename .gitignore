@@ -1,0 +1,12 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local test / generated workbenches
+dist/
+_tmp*/
+_backup*/
+*.log
+node_modules/

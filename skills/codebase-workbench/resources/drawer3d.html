@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="styles/drawer3d.css" />
+  <link rel="stylesheet" href="vendor/temml/Temml-Local.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="#" id="navHome" title="回到根目录抽屉">
+      <span class="nav-dot" aria-hidden="true"></span>
+      <span id="navRepo">{{REPO_NAME}}</span>
+    </a>
+    <nav class="crumbs" id="crumbs" aria-label="当前抽屉路径"></nav>
+    <div class="nav-actions">
+      <button class="ghost-btn" id="btnTree" title="展开 / 收起目录树" aria-controls="treePanel" aria-expanded="true"><span class="gb-ico" aria-hidden="true">☰</span> 目录</button>
+      <button class="ghost-btn" id="btnSearch" title="搜索文件与代码 (/)"><span class="gb-ico" aria-hidden="true">🔍</span> 搜索 <kbd>/</kbd></button>
+      <button class="ghost-btn" id="btnTheme" title="切换暖纸 / 暗色主题"><span class="gb-ico" aria-hidden="true">☾</span> 暗色</button>
+    </div>
+  </header>
+
+  <main class="cabinet-stage" id="cabinetStage">
+    <h1 class="sr-only" id="pageTitle">{{TITLE}}</h1>
+    <aside class="tree-panel" id="treePanel" aria-label="仓库目录树">
+      <div class="tree-head"><span>目录树</span><button class="tree-fold" id="btnTreeFold" title="收起目录树">收起</button></div>
+      <div class="tree-body" id="treeBody" role="tree"></div>
+    </aside>
+    <div class="tree-scrim" id="treeScrim" aria-hidden="true"></div>
+    <div class="drawer-viewport" id="drawerViewport">
+      <div class="drawer-world" id="drawerWorld">
+        <div class="drawer-tray" aria-hidden="true"></div>
+        <div class="drawer-lip" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="drawer-counter" id="drawerCounter" aria-live="polite"></div>
+    <div class="drawer-hint">滚轮 / ↑↓ 翻阅 · 点击抽出文件 · 文件夹下潜 · Backspace 返回上级</div>
+    <div class="rail-note" id="railNote"></div>
+  </main>
+
+  <footer class="rail" id="rail">
+    <button class="rail-play" id="btnTour" title="穿梭演示全仓主线">▶ 演练</button>
+    <div class="rail-steps" id="railSteps" aria-label="全仓执行主线"></div>
+    <button class="rail-mods" id="btnMods" title="二次修改配方">二次修改 <span class="rail-count" id="modCount">0</span></button>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索仓库文件与代码">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="text" placeholder="搜索文件名 / 角色 / 标签 / 代码行，回车打开…" autocomplete="off" aria-controls="searchResults" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></div>
+    </div>
+  </div>
+
+  <div class="mods-pop" id="modsPop" role="dialog" aria-label="二次修改目录"></div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"></div>
+  <section class="float-modal" id="floatModal" role="dialog" aria-modal="true" aria-label="悬浮解析窗" data-narrow="source">
+    <div class="fm-bar">
+      <div class="fm-bar-left">
+        <button class="fm-nav" id="btnPrevFile" title="上一文件">← 上一文件</button>
+        <span class="fm-badge" id="fmBadge"></span>
+        <button class="fm-nav" id="btnNextFile" title="下一文件">下一文件 →</button>
+      </div>
+      <div class="fm-bar-right">
+        <button class="text-btn" id="btnWrap" title="切换代码自动换行">换行</button>
+        <button class="text-btn" id="btnCopy" title="复制整个文件">复制全文</button>
+        <button class="fm-close" id="btnClose" title="放回抽屉">放回抽屉 <kbd>Esc</kbd></button>
+      </div>
+    </div>
+    <div class="fm-narrow-tabs" id="fmNarrowTabs">
+      <button data-fm-view="source" class="active">完整源码</button>
+      <button data-fm-view="analysis">解析与实验台</button>
+    </div>
+    <div class="fm-body" id="fmBody">
+      <div class="fm-source" id="fmSource">
+        <div class="fm-sync" id="fmSync"><span class="sync-dot" aria-hidden="true"></span><span id="fmSyncLabel">实时同步中</span></div>
+        <div class="source-scroll" id="sourceScroll">
+          <div class="code-sheet" id="sourceSheet"></div>
+        </div>
+      </div>
+      <div class="fm-splitter" id="fmSplitter" role="separator" aria-orientation="vertical" aria-label="拖动调整源码与解析宽度" title="拖动调整左右比例，双击恢复默认"></div>
+      <div class="fm-analysis" id="fmAnalysis">
+        <div class="fm-analysis-inner" id="fmAnalysisInner"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pop-card" id="jargonPop" role="dialog" aria-label="术语直白扫盲"></div>
+  <div class="toast-quiet" id="toastQuiet" role="status" aria-live="polite"></div>
+
+  <script src="data/repo_sources.js"></script>
+  <script src="js/workbench_data.js"></script>
+  <script src="js/workbench_tex.js"></script>
+  <script src="js/workbench_labs.js"></script>
+  <script src="vendor/temml/temml.min.js"></script>
+  <script src="js/drawer3d_app.js"></script>
+</body>
+</html>
